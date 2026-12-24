@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+### Fixed
+- The library source compiles again with the latest React (19), React Native (0.89) and react-native-webview (17) types. No API changes.
+
 ## 1.1.0
 
 Backwards compatible: existing code keeps working unchanged.

@@ -5,6 +5,9 @@ import { platform } from "./constants";
 import { EXECUTE_SNIPPET, buildHtml, isValidAction, parseMessage } from "./html";
 import { TokenSession } from "./session";
 
+// Provided by the React Native runtime; newer type packages no longer declare it globally here.
+declare const __DEV__: boolean;
+
 export const DEFAULT_TIMEOUT_MS = 15000;
 
 export type IProps = {
@@ -74,7 +77,9 @@ class ReCaptchaComponent extends React.PureComponent<IProps> {
     return (
       <View style={{ height: 0, width: 0, flex: 0 }}>
         <WebView
-          ref={(ref) => (this.webViewRef = ref)}
+          ref={(ref) => {
+            this.webViewRef = ref;
+          }}
           javaScriptEnabled
           originWhitelist={["*"]}
           mixedContentMode="always"
