@@ -1,6 +1,6 @@
 {
   "name": "react-native-v3-recaptcha",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Invisible Google reCAPTCHA v3 for React Native, compatible with modern react-native-webview (fork of react-native-recaptchav3)",
   "keywords": ["react-native", "recaptcha", "recaptcha-v3", "captcha", "webview"],
   "main": "dist/index.js",

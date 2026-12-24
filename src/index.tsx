@@ -19,7 +19,14 @@ class ReCaptchaV3 extends React.PureComponent<IProps, IState> {
   };
 
   render() {
-    return <ReCaptchaComponent ref={(ref) => (this._captchaRef = ref)} {...this.props} />;
+    return (
+      <ReCaptchaComponent
+        ref={(ref) => {
+          this._captchaRef = ref;
+        }}
+        {...this.props}
+      />
+    );
   }
 }
 
