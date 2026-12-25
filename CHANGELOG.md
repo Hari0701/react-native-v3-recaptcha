@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2
+
+### Fixed
+- An empty token is now reported as an error (`onError`, a rejected `getToken()`, and `retries`) instead of as success.
+
 ## 1.1.1
 
 ### Fixed

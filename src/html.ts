@@ -50,7 +50,10 @@ export type WebViewMessage = { type: "token"; token: string } | { type: "error";
 export const parseMessage = (raw: string): WebViewMessage | null => {
   try {
     const data = JSON.parse(raw);
-    if (data && data.type === "token" && typeof data.token === "string") return data;
+    if (data && data.type === "token" && typeof data.token === "string") {
+      // Google can resolve with "", which no server will accept
+      return data.token ? data : { type: "error", message: "reCAPTCHA returned an empty token" };
+    }
     if (data && data.type === "error") return { type: "error", message: String(data.message) };
   } catch {
     // not JSON
