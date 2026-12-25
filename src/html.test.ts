@@ -41,3 +41,10 @@ test("isValidAction accepts documented characters only", () => {
   assert.equal(isValidAction("bad action!"), false);
   assert.equal(isValidAction(""), false);
 });
+
+test("an empty token is an error", () => {
+  assert.deepStrictEqual(parseMessage('{"type":"token","token":""}'), {
+    type: "error",
+    message: "reCAPTCHA returned an empty token",
+  });
+});
