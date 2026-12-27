@@ -4,6 +4,18 @@ Invisible [Google reCAPTCHA v3](https://developers.google.com/recaptcha/docs/v3)
 
 This is a maintained fork of `react-native-recaptchav3`, updated to work with current `react-native-webview` versions. See [LICENSE](LICENSE) for the original copyright.
 
+## What's new
+
+Compared with `react-native-recaptchav3`:
+
+- Failures are reported through `onError` instead of being silent, including an empty token.
+- `getToken()` returns a promise, and `timeoutMs` and `retries` control how long it waits and how often it tries.
+- `siteKey` and `action` are escaped, so quotes or `</script>` in them can't break the page.
+- Each attempt ends with one result: a token or an error.
+- It compiles with React 19, React Native 0.89 and react-native-webview 17 types.
+
+The [changelog](CHANGELOG.md) has the details by version.
+
 ## Install
 
 ```sh
